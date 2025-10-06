@@ -1,14 +1,47 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
 
-<VBox alignment="CENTER" prefHeight="152.0" prefWidth="155.0" spacing="20.0" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/17.0.12" fx:controller="org.example.modelviewcontroller.HelloController">
-    <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-    </padding>
+<StackPane styleClass="root" stylesheets="@style.css" xmlns="http://javafx.com/javafx/17.0.14"
+           xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.modelviewcontroller.HelloController">
 
-    <Label fx:id="welcomeText" />
-    <Button onAction="#onHelloButtonClick" text="Hello!" />
-</VBox>
+    <VBox alignment="TOP_CENTER" maxHeight="600.0" maxWidth="700.0" spacing="15.0" styleClass="card">
+        <padding>
+            <Insets bottom="30.0" left="40.0" right="40.0" top="30.0"/>
+        </padding>
+
+        <Label fx:id="titleLabel" text="Google Scholar"/>
+        <Label fx:id="subtitleLabel" text="Author Profile Search"/>
+
+        <VBox spacing="10.0" alignment="TOP_CENTER" VBox.vgrow="ALWAYS">
+            <VBox.margin>
+                <Insets top="20.0"/>
+            </VBox.margin>
+            <TextField fx:id="searchQueryField" promptText="Enter author name..."/>
+
+            <ProgressBar fx:id="progressBar" prefWidth="620.0" progress="-1.0" visible="false">
+                <VBox.margin>
+                    <Insets top="5.0" bottom="5.0"/>
+                </VBox.margin>
+            </ProgressBar>
+
+            <ListView fx:id="resultsListView" VBox.vgrow="ALWAYS"/>
+        </VBox>
+
+        <Button fx:id="fetchButton" onAction="#handleFetchAction" text="Search" alignment="CENTER" contentDisplay="LEFT"
+                graphicTextGap="10.0">
+            <graphic>
+                <SVGPath styleClass="search-icon"
+                         content="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+            </graphic>
+        </Button>
+    </VBox>
+</StackPane>

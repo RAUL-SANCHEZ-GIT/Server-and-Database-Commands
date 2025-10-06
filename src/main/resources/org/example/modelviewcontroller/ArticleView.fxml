@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+        <?import javafx.geometry.Insets?>
+        <?import javafx.scene.control.Label?>
+        <?import javafx.scene.control.ListView?>
+        <?import javafx.scene.control.ProgressBar?>
+        <?import javafx.scene.layout.StackPane?>
+        <?import javafx.scene.layout.VBox?>
+
+<?import javafx.scene.control.Button?>
+<StackPane styleClass="root" stylesheets="@style.css" xmlns="http://javafx.com/javafx/17.0.14"
+           xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.modelviewcontroller.ArticleController">
+<VBox alignment="TOP_CENTER" maxHeight="600.0" maxWidth="700.0" spacing="10.0" styleClass="card">
+    <padding>
+        <Insets bottom="30.0" left="40.0" right="40.0" top="30.0"/>
+    </padding>
+    <Label fx:id="authorNameLabel" style="-fx-font-size: 24px; -fx-text-fill: white; -fx-font-weight: bold;"/>
+    <Label text="Articles" style="-fx-font-size: 16px; -fx-text-fill: #BFC0C0;"/>
+    <ProgressBar fx:id="progressBar" prefWidth="620.0" progress="-1.0" visible="false">
+        <VBox.margin>
+            <Insets top="10.0"/>
+        </VBox.margin>
+    </ProgressBar>
+    <ListView fx:id="articlesListView" VBox.vgrow="ALWAYS">
+        <VBox.margin>
+            <Insets top="10.0"/>
+        </VBox.margin>
+    </ListView>
+    <Button fx:id="addArticleButton" onAction="#handleAddArticleAction" text="Añadir">
+        <VBox.margin>
+            <Insets top="15.0" />
+        </VBox.margin>
+    </Button>
+</VBox>
+</StackPane>
