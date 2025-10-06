@@ -25,8 +25,7 @@ import java.util.List;
 
 public class ArticleController {
 
-    private static final String API_KEY = "83049e8fc2840f438c743a5d44e3d744a45c2ec73bfd417e2f7371dd056fb1b4";
-    private static final String API_BASE_URL = "https://serpapi.com/search.json";
+
     @FXML
     private Label authorNameLabel;
     @FXML
